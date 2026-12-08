@@ -2,19 +2,15 @@
 
 We used MOODS to perform motif matching in our ATAC-seq data. We used the [CISBP V2 database of TF motifs](http://cisbp.ccbr.utoronto.ca/). 
 
-## Theoretical Background
-
-
-
 ## Prepare inputs
 
 [MOODS has specific requirements for the motif format and the format of the input files.](https://github.com/jhkorhonen/MOODS/wiki/Getting-Started#input-formats) The motifs in this directory have been formatted to match the JASPAR format of position frequency matrices. These steps are explained below.
 
-### Format motif library
+### Formatting motif library
 
 The CisBP motifs that you download from the site are not in the format that MOODS accepts.
 
-Each motif appears with a header and index. This is an example:
+Each motif appears with a header and index. Below is an example:
 
 ```
 Pos	A	C	G	T
@@ -36,7 +32,7 @@ for i in *.txt;
     done
 ```
 
-#### CISBP v2 format: 
+#### CISBP-v2 format: 
 
 ``` pre
 Pos	A	C	G	T
@@ -56,19 +52,19 @@ Pos	A	C	G	T
 0	1	0	0	1
 ```
 
-### Fasta file of peaks
+### FASTA file of peaks
 
-MOODS will scan a DNA sequence and look for matches to a library of input motifs. The input format must be in fasta format. We must retrieve the sequence under the genomic location of interest and then input that to MOODS. We use `bedtools getfasta` to input a `.bed` file of ATAC-seq peaks and get a `.fa` file of sequences.
+MOODS will scan a DNA sequence and look for matches to a library of input motifs. The input format must be in FASTA format. We must retrieve the sequence under the genomic location of interest and then input that to MOODS. We use `bedtools getfasta` to input a `.bed` file of ATAC-seq peaks and get a `.fa` file of sequences.
 
 Example:
 `bedtools getfasta -fi Homo_sapiens.GRCh38.fa -bed ATAC_peaks.bed > ../fasta/output.fa`
 
 ## Run MOODS
 
-The next step is to run MOODS with the motif library, pvalue, and input fasta file. 
+The next step is to run MOODS with the motif library, P-value, and input FASTA file. 
 
 ```bash
 moods-dna.py -m * -s ${INPUT_FASTA} -p ${PVAL} --batch -o ${MOODS_OUTPUT}
 ```
 
-The output will be a csv file that has every motif match. 
+The output is a CSV file with every motif match. 
